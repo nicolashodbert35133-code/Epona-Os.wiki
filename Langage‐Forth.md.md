@@ -1,9 +1,6 @@
 Voici **Langage-Forth.md**, la page du wiki dédiée au Forth système d’Epona OS.  
 
 
----
-
-```markdown
 # 🐎 Langage Forth — Epona OS
 
 Le langage Forth d’Epona OS est un **langage système bare‑metal**, minimaliste, orthogonal, compilé JIT, conçu pour **toucher le métal** sans simulateur.  
