@@ -22,6 +22,112 @@ exec forth/drivers/<type>/<driver>.fth
 
 # 📘 Guide complet (procédural)
 
+01
+Identifier le matériel
+Point de départ
+Avant d’écrire un driver, tu dois connaître l’identifiant matériel exact.
+
+Dans le shell Epona : pci-list ou acpi-scan
+
+Récupère Vendor ID et Device ID (ex : 8086:15BB)
+
+Note le type de bus : PCI, USB, ACPI, I2C
+
+Vérifie si le matériel nécessite des MMIO, PIO, MSI, MSI-X
+
+02
+Créer la structure du driver
+Chaque driver Epona suit une structure standardisée pour être compatible avec init-all.
+
+Crée un fichier : forth/drivers/<type>/<nom>.fth
+
+Ajoute les mots : driver-init, driver-test, driver-info
+
+Prépare un espace pour les registres : variable mmio-base
+
+03
+Mapper les registres du matériel
+Critique
+Le driver doit accéder aux registres via MMIO ou PIO.
+
+Utilise pci-mmio pour récupérer l’adresse MMIO
+
+Déclare les offsets des registres
+
+Crée des helpers : : reg@ ( offset -- value ) ... et : reg! ( value offset -- ) ...
+
+04
+Écrire la fonction d’initialisation
+driver-init configure le matériel et vérifie qu’il répond.
+
+Reset matériel si nécessaire
+
+Configurer les queues, buffers ou endpoints
+
+Activer interruptions si supportées
+
+Vérifier un registre d’état (ex : READY)
+
+05
+Créer les primitives bas niveau
+Ce sont les fonctions internes du driver, non exposées à l’utilisateur.
+
+Lecture/écriture de blocs
+
+Envoi de commandes
+
+Gestion des flags
+
+Polling ou IRQ selon le matériel
+
+06
+Créer l’API utilisateur
+Ce sont les commandes que l’utilisateur tape dans le shell.
+
+driver-info : affiche Vendor, Device, MMIO
+
+driver-test : test interactif (clavier, réseau, stockage)
+
+driver-scan : détecte le matériel
+
+07
+Tester le driver en mode debug
+Recommandé
+Epona fournit un mode debug UEFI pour tester chaque étage.
+
+Dans le shell : init-usb, init-drivers, panic-test
+
+Charger le driver : exec forth/drivers/...
+
+Appeler driver-init
+
+Appeler driver-test
+
+Vérifier qu’aucun panic rouge n’apparaît
+
+08
+Valider le driver et l’ajouter au boot
+Une fois testé, le driver doit être ajouté à BOOT.FTH.
+
+Commande Forth : driver-validate
+
+Copier le driver dans forth/drivers/...
+
+Ajouter : exec forth/drivers/<type>/<nom>.fth dans BOOT.FTH
+
+Vérifier que init-all le charge correctement
+
+09
+Sortir du mode UEFI
+Une fois les drivers validés, Epona peut booter en mode natif.
+
+Dans le shell : exit-uefi
+
+Vérifier que le PIT fonctionne
+
+Vérifier que l’IDT est active
+
+Vérifier que le stockage est accessible sans UEFI
 
 
 
