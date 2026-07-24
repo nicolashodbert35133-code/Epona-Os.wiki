@@ -27,7 +27,14 @@ Identifier le matériel
 Point de départ
 Avant d’écrire un driver, tu dois connaître l’identifiant matériel exact.
 
-Dans le shell Epona : pci-list ou acpi-scan
+Dans le shell Epona : pci-list
+
+pci save
+
+Sauvegarde la liste PCI dans le fichier PCI.TXT sur la clé USB.
+
+> pci save
+PCI.TXT sauvegarde.
 
 Récupère Vendor ID et Device ID (ex : 8086:15BB)
 
